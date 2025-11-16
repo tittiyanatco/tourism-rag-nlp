@@ -1,10 +1,108 @@
 # Thai Tourism RAG System
 
-ระบบ RAG (Retrieval-Augmented Generation) สำหรับข้อมูลการท่องเที่ยวไทย ใช้ OpenSearch + DSPy + LLM
+A production-ready **Retrieval-Augmented Generation (RAG)** system for Thai tourism information, featuring dual-mode intelligence with automatic query complexity detection.
+
+## Key Features
+
+- **Dual-Mode RAG System** - Automatically switches between fast DSPy-optimized RAG for simple queries and ReAct Agent with tools for complex queries
+- **Hybrid Search** - Combines BM25 keyword search with vector similarity (kNN) using OpenSearch
+- **Cross-Encoder Reranking** - Improves retrieval accuracy with BGE-Reranker-v2-m3
+- **Conversational Memory** - Maintains context across multi-turn conversations
+- **Multi-Interface** - Streamlit web UI and FastAPI REST endpoints
+
+## Tech Stack
+
+| Category | Technologies |
+|----------|-------------|
+| **LLM Framework** | DSPy, OpenAI GPT-4o |
+| **Search Engine** | OpenSearch (Hybrid BM25 + kNN) |
+| **Embeddings** | Sentence-Transformers (Multilingual) |
+| **Reranking** | BGE-Reranker-v2-m3 |
+| **Backend** | FastAPI, Pydantic v2 |
+| **Frontend** | Streamlit |
+| **Configuration** | Pydantic-Settings, python-dotenv |
+
+## Architecture
+
+```
+┌─────────────────────────────────────────────────────────┐
+│                    User Query                           │
+└─────────────────┬───────────────────────────────────────┘
+                  │
+                  ▼
+┌─────────────────────────────────────────────────────────┐
+│              Query Complexity Detector                  │
+└─────────┬───────────────────────────────────┬───────────┘
+          │                                   │
+    Simple Query                        Complex Query
+          │                                   │
+          ▼                                   ▼
+┌─────────────────────┐         ┌─────────────────────────┐
+│   DSPy RAG Module   │         │   ReAct Agent + Tools   │
+│   (Optimized)       │         │   - Search Tool         │
+└─────────┬───────────┘         │   - Geo Tools           │
+          │                     │   - Comparison Tool     │
+          │                     └───────────┬─────────────┘
+          │                                 │
+          └─────────────┬───────────────────┘
+                        │
+                        ▼
+┌─────────────────────────────────────────────────────────┐
+│                  Hybrid Search Pipeline                 │
+│  ┌──────────┐  ┌──────────┐  ┌──────────────┐          │
+│  │   BM25   │  │  Vector  │  │  Cross-Encoder│          │
+│  │  Search  │  │   kNN    │  │   Reranking   │          │
+│  └──────────┘  └──────────┘  └──────────────┘          │
+└─────────────────────────────────────────────────────────┘
+                        │
+                        ▼
+┌─────────────────────────────────────────────────────────┐
+│                    OpenSearch                           │
+│              (Thai Tourism Index)                       │
+└─────────────────────────────────────────────────────────┘
+```
+
+## Project Structure
+
+```
+├── app/
+│   ├── agents/                 # ReAct Agent & Tools
+│   │   ├── react_agent.py      # ReAct reasoning loop
+│   │   ├── tools.py            # Tourism-specific tools
+│   │   ├── geo_tools.py        # Geographic utilities
+│   │   └── conversational_agent.py
+│   ├── retrieval/              # Search & Ranking
+│   │   ├── hybrid_search.py    # BM25 + Vector search
+│   │   ├── reranker.py         # Cross-encoder reranking
+│   │   └── search_pipeline.py  # Orchestration
+│   ├── dspy_modules/           # DSPy Optimization
+│   │   ├── modules.py          # RAG module definition
+│   │   └── signatures.py       # DSPy signatures
+│   ├── ui/
+│   │   └── streamlit_app.py    # Web interface
+│   ├── api/
+│   │   └── fastapi_app.py      # REST API
+│   ├── utils/
+│   │   ├── config.py           # Pydantic settings
+│   │   ├── llm_client.py       # LLM wrapper
+│   │   └── logger.py           # Logging setup
+│   └── complete_agent.py       # Main agent orchestrator
+├── data/
+│   └── raw/brochures/          # Tourism data & indexing
+├── requirements.txt
+├── .env.example
+└── LICENSE
+```
 
 ## Quick Start
 
-### 1. ติดตั้ง OpenSearch (Docker)
+### 1. Prerequisites
+
+- Python 3.9+
+- Docker (for OpenSearch)
+- OpenAI API key
+
+### 2. Start OpenSearch
 
 ```bash
 docker run -d --name opensearch \
@@ -14,76 +112,75 @@ docker run -d --name opensearch \
   opensearchproject/opensearch:latest
 ```
 
-ตรวจสอบ: `curl http://localhost:9200`
+Verify: `curl http://localhost:9200`
 
-> **Note:** เราปิด security plugin (`plugins.security.disabled=true`) เพื่อให้ใช้งานง่ายในการทดสอบ
-
-### 2. Setup Environment
+### 3. Setup Environment
 
 ```bash
-# สร้าง virtual environment
+# Create virtual environment
 python -m venv venv
 venv\Scripts\activate  # Windows
 # source venv/bin/activate  # Linux/Mac
 
-# ติดตั้ง dependencies
+# Install dependencies
 pip install -r requirements.txt
 
-# ตั้งค่า environment
-copy .env.example .env
-# แก้ไข .env ใส่ API key ของคุณ
+# Configure environment
+cp .env.example .env
+# Edit .env with your API keys
 ```
 
-### 3. Index ข้อมูล
+### 4. Index Data
 
 ```bash
 cd data/raw/brochures
-python run_full_pipeline.py ตามด้วยชื่อไฟล์
-
-โหลด .md ได้ที่ https://drive.google.com/drive/folders/1juTY1jB0Z4Q-qUDuaJ1h3UsDzi1nC9IT?usp=sharing
+python run_full_pipeline.py <filename.md>
 ```
 
-### 4. รัน Application
+Tourism data available at: [Google Drive](https://drive.google.com/drive/folders/1juTY1jB0Z4Q-qUDuaJ1h3UsDzi1nC9IT?usp=sharing)
+
+### 5. Run Application
 
 **Streamlit UI:**
 ```bash
 streamlit run app/ui/streamlit_app.py
 ```
-เปิด http://localhost:8501
+Open http://localhost:8501
 
 **FastAPI Backend:**
 ```bash
 uvicorn app.api.fastapi_app:app --reload
 ```
-เปิด http://localhost:8000/docs
+Open http://localhost:8000/docs
 
-## โครงสร้างโปรเจค
+## Configuration
 
-```
-├── app/
-│   ├── ui/streamlit_app.py      # Web UI
-│   ├── api/fastapi_app.py       # REST API
-│   ├── retrieval/               # Hybrid search + reranking
-│   ├── dspy_modules/            # DSPy optimization
-│   └── utils/config.py          # Configuration
-├── data/raw/brochures/          # ข้อมูล + indexing scripts
-├── requirements.txt
-└── .env.example
-```
-
-## Environment Variables
+All settings are managed via environment variables (see `.env.example`):
 
 | Variable | Description | Default |
 |----------|-------------|---------|
+| `API_PROVIDER` | LLM provider (openai/anthropic/openrouter) | openai |
 | `OPENAI_API_KEY` | OpenAI API key | **(required)** |
-| `AGENT_MODEL` | LLM model | gpt-4o |
-| `EMBEDDING_MODEL` | Embedding model | sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 |
+| `AGENT_MODEL` | LLM model name | gpt-4o |
+| `EMBEDDING_MODEL` | Sentence transformer model | paraphrase-multilingual-MiniLM-L12-v2 |
+| `RERANKER_MODEL` | Cross-encoder model | BAAI/bge-reranker-v2-m3 |
 | `OPENSEARCH_HOST` | OpenSearch host | localhost |
 | `OPENSEARCH_PORT` | OpenSearch port | 9200 |
-| `OPENSEARCH_INDEX_NAME` | Index name | thai_tourism_full |
+| `ENABLE_RERANKING` | Enable cross-encoder reranking | true |
 
-## Note
+## Skills Demonstrated
 
-- ต้องการ Python 3.9+
-- OpenSearch ต้องรันก่อนใช้งาน
-- ข้อมูลต้อง index ก่อนถาม-ตอบได้
+- **NLP & Information Retrieval** - Hybrid search, semantic embeddings, cross-encoder reranking
+- **LLM Engineering** - DSPy optimization, prompt engineering, ReAct agent design
+- **System Design** - Dual-mode architecture, automatic routing, modular components
+- **Software Engineering** - Clean architecture, type hints, configuration management
+- **API Development** - FastAPI REST endpoints with Pydantic validation
+- **DevOps** - Docker, environment management, logging
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+---
+
+*Built as part of NLP coursework to demonstrate end-to-end RAG system development with modern LLM techniques.*

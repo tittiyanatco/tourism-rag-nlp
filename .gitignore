@@ -1,5 +1,7 @@
 # Environment variables (IMPORTANT: contains API keys)
 .env
+.env.*
+!.env.example
 
 # Python
 __pycache__/
@@ -22,12 +24,17 @@ wheels/
 *.egg-info/
 .installed.cfg
 *.egg
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
 
 # Virtual Environment
 venv/
 ENV/
 env/
 .venv/
+.conda/
 
 # IDE
 .idea/
@@ -35,20 +42,46 @@ env/
 *.swp
 *.swo
 *~
+*.sublime-workspace
+*.sublime-project
 
 # Jupyter
 .ipynb_checkpoints/
+*.ipynb_checkpoints
 
 # OS
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
 Thumbs.db
+desktop.ini
 
 # Logs
 *.log
 logs/
 
-# Model cache
+# Model cache and weights
 .cache/
 models/
 *.bin
 *.onnx
+*.pkl
+*.pickle
+*.pt
+*.pth
+*.h5
+
+# Project specific - exclude from public repo
+optimized_models/
+evaluation_results/
+*.json.bak
+node_modules/
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*~
