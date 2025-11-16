@@ -1,0 +1,69 @@
+{
+  "timestamp": "2025-11-09T02:22:10.221670",
+  "test_cases": 5,
+  "average_scores": {
+    "thai_language": 10.0,
+    "keyword_coverage": 10.0,
+    "has_emoji": 10.0,
+    "has_info": 6.0,
+    "length": 10.0,
+    "overall": 9.2
+  },
+  "individual_scores": [
+    {
+      "query": "แนะนำวัดในกรุงเทพหน่อย",
+      "scores": {
+        "thai_language": 10.0,
+        "keyword_coverage": 10.0,
+        "has_emoji": 10.0,
+        "has_info": 5.0,
+        "length": 10.0,
+        "overall": 9.0
+      }
+    },
+    {
+      "query": "ชายหาดสวยๆ ที่ภูเก็ตมีอะไรบ้าง",
+      "scores": {
+        "thai_language": 10.0,
+        "keyword_coverage": 10.0,
+        "has_emoji": 10.0,
+        "has_info": 5.0,
+        "length": 10.0,
+        "overall": 9.0
+      }
+    },
+    {
+      "query": "เชียงใหม่มีที่เที่ยวอะไรบ้าง",
+      "scores": {
+        "thai_language": 10.0,
+        "keyword_coverage": 10.0,
+        "has_emoji": 10.0,
+        "has_info": 5.0,
+        "length": 10.0,
+        "overall": 9.0
+      }
+    },
+    {
+      "query": "ตลาดน้ำใกล้กรุงเทพมีไหม",
+      "scores": {
+        "thai_language": 10.0,
+        "keyword_coverage": 10.0,
+        "has_emoji": 10.0,
+        "has_info": 10.0,
+        "length": 10.0,
+        "overall": 10.0
+      }
+    },
+    {
+      "query": "อยุธยามีอะไรให้เที่ยว",
+      "scores": {
+        "thai_language": 10.0,
+        "keyword_coverage": 10.0,
+        "has_emoji": 10.0,
+        "has_info": 5.0,
+        "length": 10.0,
+        "overall": 9.0
+      }
+    }
+  ]
+}

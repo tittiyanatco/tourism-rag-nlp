@@ -1,0 +1,113 @@
+{
+  "generate_query.predict": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "augmented": true,
+        "question": "วัดในกรุงเทพมีอะไรบ้าง",
+        "reasoning": "The user is asking about temples in Bangkok. To provide a comprehensive answer, the search query should focus on listing well-known temples in the city. This involves identifying popular and significant temples that are often visited by tourists and locals alike.",
+        "search_query": "popular temples in Bangkok"
+      },
+      {
+        "augmented": true,
+        "question": "ภูเก็ตมีชายหาดสวยๆ ไหม",
+        "reasoning": "The user is inquiring about the presence of beautiful beaches in Phuket, which is a popular tourist destination in Thailand known for its beaches. To provide an accurate response, we should search for general information about the beaches in Phuket, specifically focusing on their beauty and popularity.",
+        "search_query": "beautiful beaches in Phuket"
+      },
+      {
+        "augmented": true,
+        "question": "เชียงใหม่มีที่เที่ยวอะไรบ้าง",
+        "reasoning": "The question is asking about tourist attractions in Chiang Mai. To provide a comprehensive answer, the search should focus on popular tourist destinations, activities, and sites in Chiang Mai. Key terms include \"Chiang Mai\" and \"tourist attractions\" to cover a wide range of places of interest.",
+        "search_query": "Chiang Mai tourist attractions"
+      },
+      {
+        "augmented": true,
+        "question": "ตลาดน้ำใกล้กรุงเทพมีไหม",
+        "reasoning": "The user is looking for information about floating markets near Bangkok. To provide relevant information, we need to focus on identifying popular floating markets that are in close proximity to Bangkok. These markets are popular tourist attractions and often highlight local culture and cuisine.",
+        "search_query": "floating markets near Bangkok"
+      }
+    ],
+    "signature": {
+      "instructions": "Generate search query from user question",
+      "fields": [
+        {
+          "prefix": "Question:",
+          "description": "User's question about Thai tourism"
+        },
+        {
+          "prefix": "Reasoning: Let's think step by step in order to",
+          "description": "${reasoning}"
+        },
+        {
+          "prefix": "Search Query:",
+          "description": "Optimized search query for retrieval"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "generate_answer.predict": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "augmented": true,
+        "question": "วัดในกรุงเทพมีอะไรบ้าง",
+        "context": "{'contexts': ['ข้อมูลท่องเที่ยวในประเทศไทย'], 'query': 'popular temples in Bangkok'}",
+        "reasoning": "จากข้อมูลที่มีเกี่ยวกับการท่องเที่ยวในประเทศไทยและคำถามเรื่องวัดในกรุงเทพ เราสามารถแนะนำวัดที่มีชื่อเสียงและเป็นที่นิยมในกรุงเทพได้ โดยพิจารณารวมถึงความสำคัญทางประวัติศาสตร์ ความงดงามทางสถาปัตยกรรม และความนิยมในหมู่นักท่องเที่ยว",
+        "answer": "ตามที่คุณถาม \"วัดในกรุงเทพมีอะไรบ้าง\"\n\nคำตอบ:\nผมขอแนะนำสถานที่ท่องเที่ยวที่น่าสนใจดังนี้:\n\n1. 🏯 วัดพระแก้ว (วัดพระศรีรัตนศาสดาราม) - วัดที่สำคัญที่สุดในประเทศไทย\n- ภายในมีพระแก้วมรกต\n- ตั้งอยู่ในพระบรมมหาราชวัง\n\n2. 🛕 วัดอรุณราชวราราม (วัดแจ้ง) - วัดที่มีพระปรางค์ใหญ่\n- ตั้งอยู่ริมแม่น้ำเจ้าพระยา\n- วิวสวยโดยเฉพาะตอนพระอาทิตย์ขึ้น\n\n3. 🙏 วัดโพธิ์ (วัดพระเชตุพนวิมลมังคลาราม) - วัดที่มีพระนอนใหญ่\n- มีชื่อเสียงด้านการนวดแผนไทย\n- ตั้งอยู่ใกล้วัดพระแก้ว\n\n💡 เหมาะสำหรับ: ผู้ที่สนใจประวัติศาสตร์และสถาปัตยกรรม 😊"
+      },
+      {
+        "augmented": true,
+        "question": "ภูเก็ตมีชายหาดสวยๆ ไหม",
+        "context": "{'contexts': ['ข้อมูลท่องเที่ยวในประเทศไทย'], 'query': 'beautiful beaches in Phuket'}",
+        "reasoning": "ภูเก็ตเป็นเกาะที่มีชื่อเสียงระดับโลก มีชายหาดที่สวยงามมากมายที่ดึงดูดนักท่องเที่ยวจากทั่วทุกมุมโลก หาดที่มีชื่อเสียงมักมีน้ำทะเลใสและทรายขาวละเอียด นอกจากนี้ยังมีกิจกรรมทางน้ำหลากหลายให้เลือกทำ",
+        "answer": "ตามที่คุณถาม \"ภูเก็ตมีชายหาดสวยๆ ไหม\"\n\nคำตอบ:\nผมขอแนะนำสถานที่ท่องเที่ยวที่น่าสนใจดังนี้:\n\n1. 🏖️ หาดป่าตอง - ชายหาดยอดนิยม\n- มีร้านค้าและร้านอาหารมากมาย\n- เหมาะสำหรับกิจกรรมต่างๆ เช่น เจ็ทสกี\n\n2. 🌊 หาดกะรน - ชายหาดยาวและเงียบสงบ\n- ทรายขาวละเอียด น้ำทะเลใส\n- เหมาะสำหรับการพักผ่อนและอาบแดด\n\n3. 🌅 หาดกมลา - บรรยากาศเงียบสงบ\n- ชายหาดทรายยาว น้ำใส\n- เหมาะสำหรับครอบครัวและชมพระอาทิตย์ตก\n\n💡 เหมาะสำหรับ: คนรักทะเลและกิจกรรมทางน้ำ 😊"
+      },
+      {
+        "augmented": true,
+        "question": "เชียงใหม่มีที่เที่ยวอะไรบ้าง",
+        "context": "{'contexts': ['ข้อมูลท่องเที่ยวในประเทศไทย'], 'query': 'Chiang Mai tourist attractions'}",
+        "reasoning": "เชียงใหม่เป็นจังหวัดที่มีสถานที่ท่องเที่ยวหลากหลาย ทั้งธรรมชาติและวัฒนธรรม ซึ่งเต็มไปด้วยภูเขา วัด และสถานที่ท่องเที่ยวที่มีเอกลักษณ์เฉพาะตัว สถานที่ท่องเที่ยวในเชียงใหม่สามารถตอบโจทย์นักท่องเที่ยวที่ชื่นชอบการผจญภัย การเรียนรู้วัฒนธรรม และการพักผ่อนท่ามกลางธรรมชาติ",
+        "answer": "ตามที่คุณถาม \"เชียงใหม่มีที่เที่ยวอะไรบ้าง\"\n\nคำตอบ:\nผมขอแนะนำสถานที่ท่องเที่ยวที่น่าสนใจดังนี้:\n\n1. 🏞️ ดอยอินทนนท์ - ยอดเขาที่สูงที่สุดในประเทศไทย\n- ทิวทัศน์งดงามและมีอากาศเย็นสบายตลอดปี\n- เหมาะสำหรับการเดินป่าและชมพระอาทิตย์ขึ้น\n\n2. 🌸 สวนพฤกษศาสตร์สมเด็จพระนางเจ้าสิริกิติ์ - สวนแห่งพืชพรรณนานาชนิด\n- มีเส้นทางเดินชมธรรมชาติที่สวยงาม\n- เหมาะสำหรับการพักผ่อนและเรียนรู้เกี่ยวกับพืชพรรณ\n\n3. 🙏 วัดพระธาตุดอยสุเทพ - วัดสำคัญบนยอดเขา\n- มองเห็นวิวเมืองเชียงใหม่ได้จากด้านบน\n- เป็นสถานที่ศักดิ์สิทธิ์ที่นักท่องเที่ยวต้องมาเยือน\n\n💡 เหมาะสำหรับ: ผู้ที่ชื่นชอบการผจญภัยและการเรียนรู้วัฒนธรรม 😊"
+      },
+      {
+        "augmented": true,
+        "question": "ตลาดน้ำใกล้กรุงเทพมีไหม",
+        "context": "{'contexts': ['ข้อมูลท่องเที่ยวในประเทศไทย'], 'query': 'floating markets near Bangkok'}",
+        "reasoning": "จากข้อมูลท่องเที่ยวในประเทศไทย ตลาดน้ำเป็นแหล่งท่องเที่ยวที่ได้รับความนิยมอย่างมาก โดยเฉพาะในบริเวณรอบๆ กรุงเทพฯ ซึ่งมีหลายแห่งที่สามารถเดินทางไปได้ง่ายและสะดวก การเลือกไปชมตลาดน้ำสามารถทำได้ในช่วงวันหยุดหรือวันหยุดสุดสัปดาห์",
+        "answer": "ตามที่คุณถาม \"ตลาดน้ำใกล้กรุงเทพมีไหม\"\n\nคำตอบ:\nผมขอแนะนำสถานที่ท่องเที่ยวที่น่าสนใจดังนี้:\n\n1. 🚣‍♀️ ตลาดน้ำดำเนินสะดวก - ตลาดน้ำที่มีชื่อเสียง\n- สามารถนั่งเรือชมบรรยากาศตลาด\n- อยู่ในจังหวัดราชบุรี ห่างจากกรุงเทพฯ ประมาณ 100 กม.\n\n2. 🛶 ตลาดน้ำอัมพวา - ตลาดน้ำยอดนิยม\n- มีสินค้าและอาหารหลากหลาย\n- เปิดช่วงเย็นถึงกลางคืน อยู่ในจังหวัดสมุทรสงคราม\n\n3. 🏞️ ตลาดน้ำบางน้ำผึ้ง - ตลาดน้ำที่ใกล้กรุงเทพที่สุด\n- ขายสินค้าพื้นบ้านและอาหารท้องถิ่น\n- อยู่ในจังหวัดสมุทรปราการ ขับรถเพียง 30 นาทีจากกรุงเทพ\n\n💡 เหมาะสำหรับ: เที่ยววันเดียวสบายๆ และชื่นชมวัฒนธรรมไทย 😊"
+      }
+    ],
+    "signature": {
+      "instructions": "Generate detailed answer in Thai",
+      "fields": [
+        {
+          "prefix": "Question:",
+          "description": "User's question"
+        },
+        {
+          "prefix": "Context:",
+          "description": "Retrieved relevant information"
+        },
+        {
+          "prefix": "Reasoning: Let's think step by step in order to",
+          "description": "${reasoning}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "Answer in THAI with this structure:\n\nตามที่คุณถาม \"[question]\"\n\nคำตอบ:\nผมขอแนะนำสถานที่ท่องเที่ยวที่น่าสนใจดังนี้:\n\n1. 🌸 [ชื่อสถานที่ 1] - [คำอธิบาย 1 บรรทัด]\n- [รายละเอียดเพิ่มเติม]\n- [ข้อมูลที่น่าสนใจ]\n\n2. 🏛️ [ชื่อสถานที่ 2] - [คำอธิบาย]\n- [รายละเอียด]\n- [ข้อมูล]\n\n3. 🙏 [ชื่อสถานที่ 3] - [คำอธิบาย]\n- [รายละเอียด]\n\n💡 เหมาะสำหรับ: [คำแนะนำ] 😊\n\nMUST be in THAI language!"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.0.3",
+      "cloudpickle": "3.1"
+    }
+  }
+}
